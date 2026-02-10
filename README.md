@@ -1,34 +1,29 @@
-# Profile README
+# CBSE AI Study Copilot
 
-## About Me
+Production-grade CBSE study assistant for Class 9-12 with strict chapter-grounded generation and hidden owner-only uploads.
 
-I am a Full-Stack Developer with a passion for creating innovative solutions tailored for the edtech domain and leveraging AI technologies. With extensive experience in designing, implementing, and maintaining applications, I specialize in building user-centric products that enhance learning and engagement.
+## Features
+- Dropdown-only class, subject, and chapter selection.
+- Output modes: Summary, Mind map, Daily revision plan, Mock questions.
+- Prompt enhancement layer that injects chapter metadata and key terms before model calls.
+- Gemini integration with deterministic local fallback for reliability.
+- Hidden code-gated upload flow (`Code` input unlocks upload panel only when exact code is entered).
 
-## Expertise
+## Run locally
+```bash
+npm install
+npm run dev
+```
 
-- **Full-Stack Development**: Proficient in both front-end and back-end technologies, including React, Angular, Node.js, Python, and Ruby on Rails. I have a proven track record of delivering responsive and high-performance web applications.
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:4000
 
-- **EdTech Solutions**: Experienced in developing educational platforms and tools that facilitate learning, assessment, and collaboration in various educational settings. I understand the unique challenges and opportunities in the edtech landscape.
+## Environment
+Create `.env`:
+```bash
+GEMINI_API_KEY=your_key
+GEMINI_MODEL=gemini-1.5-flash
+PORT=4000
+```
 
-- **AI Applications**: Skilled in integrating AI and machine learning algorithms to create intelligent features, such as personalized learning experiences, predictive analytics, and automation. I leverage technologies like TensorFlow and PyTorch to build scalable and effective AI-driven solutions.
-
-## Projects
-
-- **[Project Name]**: Brief description of a significant project.
-- **[Project Name]**: Brief description of another project, showcasing technology stack and outcomes.
-
-## Contact Me
-
-Feel free to reach out for collaboration or inquiries!
-
-- **Email**: myemail@example.com  
-- **LinkedIn**: [myLinkedInProfile](https://www.linkedin.com/in/myprofile)  
-- **GitHub**: [shubhankarpatnaik](https://github.com/shubhankarpatnaik)  
-
-## Let's Connect
-
-I look forward to connecting with fellow developers, educators, and innovators!
-
----
-
-**Last Updated**: 2026-02-10 16:01:18 (UTC)
+If no Gemini key is configured, the API returns deterministic exam-structured outputs.
